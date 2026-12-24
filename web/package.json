@@ -35,7 +35,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@fohte/storybook-addon": "0.2.1",
+    "@fohte/storybook-addon": "0.2.3",
     "@storybook/addon-docs": "10.6.7",
     "@storybook/addon-themes": "10.6.7",
     "@storybook/addon-vitest": "10.6.7",
