@@ -69,10 +69,10 @@
 
 | Name                   | Values                                                             |
 | ---------------------- | ------------------------------------------------------------------ |
-| public.delivery_status | cancelled, planned, received                                       |
-| public.food_source     | composition_table_estimate, model_estimate, user_input, web_search |
-| public.meal_type       | breakfast, dinner, lunch, snack                                    |
-| public.nutrient_unit   | g, kcal, mg, µg                                                    |
+| public.food_source     | web_search, composition_table_estimate, user_input, model_estimate |
+| public.nutrient_unit   | kcal, g, mg, µg                                                    |
+| public.meal_type       | breakfast, lunch, dinner, snack                                    |
+| public.delivery_status | planned, received, cancelled                                       |
 
 ## Relations
 
@@ -85,11 +85,11 @@ erDiagram
 "public.food_master_nutrients" }o--|| "public.nutrient_definitions" : "FOREIGN KEY (nutrient_code) REFERENCES nutrient_definitions(code) ON UPDATE CASCADE ON DELETE RESTRICT"
 "public.food_master_nutrients" }o--|| "public.food_master_nutrition" : "FOREIGN KEY (nutrition_version_id) REFERENCES food_master_nutrition(id) ON UPDATE CASCADE ON DELETE CASCADE"
 "public.meal_logs" }o--|| "public.food_masters" : "FOREIGN KEY (food_master_id) REFERENCES food_masters(id) ON UPDATE CASCADE ON DELETE RESTRICT"
-"public.meal_logs" }o--|| "public.food_master_nutrition" : "FOREIGN KEY (food_master_id, nutrition_version_id) REFERENCES food_master_nutrition(food_master_id, id) ON UPDATE CASCADE"
+"public.meal_logs" }o--o| "public.food_master_nutrition" : "FOREIGN KEY (food_master_id, nutrition_version_id) REFERENCES food_master_nutrition(food_master_id, id) ON UPDATE CASCADE"
 "public.meal_logs" }o--o| "public.meal_plans" : "FOREIGN KEY (meal_plan_id) REFERENCES meal_plans(id) ON DELETE RESTRICT"
 "public.food_master_nutrition" }o--o| "public.food_compositions" : "FOREIGN KEY (source_composition_code) REFERENCES food_compositions(code) ON UPDATE CASCADE ON DELETE RESTRICT"
 "public.food_master_nutrition" }o--|| "public.food_masters" : "FOREIGN KEY (food_master_id) REFERENCES food_masters(id) ON UPDATE CASCADE ON DELETE CASCADE"
-"public.food_master_nutrition" }o--|| "public.food_master_nutrition" : "FOREIGN KEY (food_master_id, corrects_version_id) REFERENCES food_master_nutrition(food_master_id, id) ON UPDATE CASCADE ON DELETE CASCADE"
+"public.food_master_nutrition" }o--o| "public.food_master_nutrition" : "FOREIGN KEY (food_master_id, corrects_version_id) REFERENCES food_master_nutrition(food_master_id, id) ON UPDATE CASCADE ON DELETE CASCADE"
 "public.meal_set_items" }o--|| "public.food_masters" : "FOREIGN KEY (food_master_id) REFERENCES food_masters(id) ON UPDATE CASCADE ON DELETE RESTRICT"
 "public.meal_set_items" }o--|| "public.meal_sets" : "FOREIGN KEY (meal_set_id) REFERENCES meal_sets(id) ON UPDATE CASCADE ON DELETE CASCADE"
 "public.stock_items" |o--|| "public.food_masters" : "FOREIGN KEY (food_master_id) REFERENCES food_masters(id) ON UPDATE CASCADE ON DELETE CASCADE"
@@ -98,7 +98,7 @@ erDiagram
 "public.stock_lots" }o--o| "public.deliveries" : "FOREIGN KEY (delivery_id) REFERENCES deliveries(id) ON UPDATE CASCADE ON DELETE RESTRICT"
 "public.stock_movements" }o--o| "public.meal_logs" : "FOREIGN KEY (meal_log_id) REFERENCES meal_logs(id) ON UPDATE CASCADE ON DELETE CASCADE"
 "public.stock_movements" }o--|| "public.stock_lots" : "FOREIGN KEY (stock_lot_id) REFERENCES stock_lots(id) ON UPDATE CASCADE ON DELETE RESTRICT"
-"public.deliveries" }o--|| "public.delivery_source_refs" : "FOREIGN KEY (id, source_ref) REFERENCES delivery_source_refs(delivery_id, source_ref)"
+"public.deliveries" }o--o| "public.delivery_source_refs" : "FOREIGN KEY (id, source_ref) REFERENCES delivery_source_refs(delivery_id, source_ref)"
 "public.delivery_source_refs" }o--|| "public.deliveries" : "FOREIGN KEY (delivery_id) REFERENCES deliveries(id) ON UPDATE CASCADE"
 "public.meal_log_nutrition_changes" }o--|| "public.meal_logs" : "FOREIGN KEY (meal_log_id) REFERENCES meal_logs(id) ON UPDATE CASCADE ON DELETE CASCADE"
 "public.meal_log_nutrition_changes" }o--o| "public.food_master_nutrition" : "FOREIGN KEY (from_version_id) REFERENCES food_master_nutrition(id) ON UPDATE CASCADE ON DELETE CASCADE"
