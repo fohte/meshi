@@ -68,8 +68,8 @@ Versioned nutrition metadata for registered foods.
 erDiagram
 
 "public.food_master_nutrition" }o--|| "public.food_masters" : "FOREIGN KEY (food_master_id) REFERENCES food_masters(id) ON UPDATE CASCADE ON DELETE CASCADE"
-"public.food_master_nutrition" }o--|| "public.food_master_nutrition" : "FOREIGN KEY (food_master_id, corrects_version_id) REFERENCES food_master_nutrition(food_master_id, id) ON UPDATE CASCADE ON DELETE CASCADE"
-"public.meal_logs" }o--|| "public.food_master_nutrition" : "FOREIGN KEY (food_master_id, nutrition_version_id) REFERENCES food_master_nutrition(food_master_id, id) ON UPDATE CASCADE"
+"public.food_master_nutrition" }o--o| "public.food_master_nutrition" : "FOREIGN KEY (food_master_id, corrects_version_id) REFERENCES food_master_nutrition(food_master_id, id) ON UPDATE CASCADE ON DELETE CASCADE"
+"public.meal_logs" }o--o| "public.food_master_nutrition" : "FOREIGN KEY (food_master_id, nutrition_version_id) REFERENCES food_master_nutrition(food_master_id, id) ON UPDATE CASCADE"
 "public.food_master_nutrition" }o--o| "public.food_compositions" : "FOREIGN KEY (source_composition_code) REFERENCES food_compositions(code) ON UPDATE CASCADE ON DELETE RESTRICT"
 "public.food_master_nutrients" }o--|| "public.food_master_nutrition" : "FOREIGN KEY (nutrition_version_id) REFERENCES food_master_nutrition(id) ON UPDATE CASCADE ON DELETE CASCADE"
 "public.meal_log_nutrition_changes" }o--o| "public.food_master_nutrition" : "FOREIGN KEY (from_version_id) REFERENCES food_master_nutrition(id) ON UPDATE CASCADE ON DELETE CASCADE"
