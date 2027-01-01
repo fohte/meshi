@@ -98,7 +98,7 @@ erDiagram
 "public.stock_lots" }o--o| "public.deliveries" : "FOREIGN KEY (delivery_id) REFERENCES deliveries(id) ON UPDATE CASCADE ON DELETE RESTRICT"
 "public.stock_movements" }o--o| "public.meal_logs" : "FOREIGN KEY (meal_log_id) REFERENCES meal_logs(id) ON UPDATE CASCADE ON DELETE CASCADE"
 "public.stock_movements" }o--|| "public.stock_lots" : "FOREIGN KEY (stock_lot_id) REFERENCES stock_lots(id) ON UPDATE CASCADE ON DELETE RESTRICT"
-"public.deliveries" }o--o| "public.delivery_source_refs" : "FOREIGN KEY (id, source_ref) REFERENCES delivery_source_refs(delivery_id, source_ref)"
+"public.deliveries" |o--o| "public.delivery_source_refs" : "FOREIGN KEY (id, source_ref) REFERENCES delivery_source_refs(delivery_id, source_ref)"
 "public.delivery_source_refs" }o--|| "public.deliveries" : "FOREIGN KEY (delivery_id) REFERENCES deliveries(id) ON UPDATE CASCADE"
 "public.meal_log_nutrition_changes" }o--|| "public.meal_logs" : "FOREIGN KEY (meal_log_id) REFERENCES meal_logs(id) ON UPDATE CASCADE ON DELETE CASCADE"
 "public.meal_log_nutrition_changes" }o--o| "public.food_master_nutrition" : "FOREIGN KEY (from_version_id) REFERENCES food_master_nutrition(id) ON UPDATE CASCADE ON DELETE CASCADE"
